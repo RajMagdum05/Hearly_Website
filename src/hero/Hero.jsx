@@ -1,0 +1,1 @@
+export default function Hero(){return <section className="shell section" id="product"><h1>Intelligence, more naturally.</h1><p>Ask naturally. Understand clearly.</p><a className="button" href="#download">Download information</a></section>}
