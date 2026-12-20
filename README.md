@@ -2,35 +2,32 @@
 
 **Intelligence, more naturally.** Ask naturally. Understand clearly.
 
-Public-facing desktop AI companion website. React + Vite, GSAP, CSS and SVG. No website login or live AI demo calls. This is a redesign foundation, not a released website.
+Hearly’s public website uses React, Vite, GSAP, CSS, and SVG. The interactive tour and context explorer use scripted content and require no website account or live AI.
 
-## Start locally
-Use a Node version supported by the installed Vite version (Node 22.12+ recommended).
+## Develop
+Use Node 22.12 or later. Start work from `website/foundation` and open website PRs into that branch.
+
 ```sh
-git fetch origin
-git switch website/foundation
-git pull --ff-only origin website/foundation
 npm ci
 npm run dev
+```
+
+```sh
 npm run build
 npm run lint
+npx playwright install chromium
+npm run test:e2e
 ```
-Build and lint have not yet been verified.
 
-## Read before editing
-- [AGENTS.md](AGENTS.md): authoritative instructions and ownership.
-- [HANDOFF.md](HANDOFF.md): preparation and outstanding checks.
-- [Product assets and facts](website-context/ASSETS_AND_FACTS.md): approved claims and asset sources.
-- [Development workflow](website-context/DEVELOPMENT.md): setup, prompts and integration.
-- [Creative brief](website-context/CREATIVE_BRIEF.md): website copy and motion direction.
+The Playwright suite tests the production output at desktop, tablet, and mobile sizes. If a managed environment already supplies Chromium, set `HEARLY_CHROMIUM_PATH` to its executable path when running the suite.
 
-## Structure
-- src/hero: Codex-owned interactive hero.
-- src/sections: Antigravity-owned story.
-- src/config/product.js: confirmed download URL only.
-- public/brand: current logo SVGs imported from HQ.
-- src/components: inactive legacy effects for selective reuse.
-- App.jsx and index.css: shared foundation, one owner.
+## Project guide
+- [Agent instructions](AGENTS.md)
+- [Current handoff](HANDOFF.md)
+- [Product facts and asset provenance](website-context/ASSETS_AND_FACTS.md)
+- [Development workflow](website-context/DEVELOPMENT.md)
+- [Creative brief](website-context/CREATIVE_BRIEF.md)
 
-## Release
-Keep main unchanged until owner approval. Confirm actual installer, platform, privacy, pricing, asset clearance and commercial hosting. GitHub Pages is not currently enabled on this repository per prior inspection. No secrets or private HQ documents in this public repository.
+`src/hero/` contains the Alt+X tour, `src/sections/` contains the context explorer and story, and `src/config/product.js` contains public product copy and the installer configuration. Current SVG marks are in `public/brand/`. Local Instrument Sans, Instrument Serif, and Geist Mono files and licenses are in `public/fonts/`. Authored demo photography is distributed as WebP in `public/scenes/`.
+
+Publishing requires the owner’s approval and confirmed installer, compatibility, privacy, support, and legal details.

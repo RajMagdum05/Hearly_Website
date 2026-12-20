@@ -1,5 +1,6 @@
 import Hero from './hero/Hero.jsx';
 import Story from './sections/Story.jsx';
+import FinalReveal from './sections/FinalReveal.jsx';
 import { FINAL_LINE, PRODUCT_NAME, downloadUrl } from './config/product.js';
 
 export default function App() {
@@ -14,7 +15,7 @@ export default function App() {
           <a className="brand" href="#product" aria-label={`${PRODUCT_NAME} home`}>
             <img
               className="brand-mark"
-              src={`${import.meta.env.BASE_URL}brand/hearly-mark-lime.svg`}
+              src={`${import.meta.env.BASE_URL}brand/hearly-mark-black.svg`}
               alt=""
               width="28"
               height="28"
@@ -37,38 +38,33 @@ export default function App() {
       </header>
 
       <main id="main-content">
-        {/* Codex-owned boundary (website/hero) */}
         <Hero />
 
-        {/* Antigravity-owned boundary (website/story) */}
         <Story />
 
-        <section className="shell section section-quiet" id="download" aria-labelledby="download-heading">
-          <span className="eyebrow">
-            <span className="eyebrow-dot" aria-hidden="true" />
-            Desktop companion
-          </span>
-          <h2 className="section-title mt-4" id="download-heading">
-            {FINAL_LINE}
-          </h2>
-          {downloadUrl ? (
-            <div className="mt-7">
-              <a className="button" href={downloadUrl}>
-                Download for Windows
-              </a>
+        <section className="download-section" id="download" aria-labelledby="download-heading">
+          <div className="shell download-layout">
+            <div>
+              <h2 className="section-title" id="download-heading">{FINAL_LINE}</h2>
+              {downloadUrl ? (
+                <a className="button download-ready mt-6" href={downloadUrl}>Download for Windows</a>
+              ) : (
+                <p className="body-copy">The Windows download link will appear here once the public installer is confirmed.</p>
+              )}
+              <a className="button button-secondary download-replay" href="#product">Explore the demo</a>
             </div>
-          ) : (
-            <p className="body-copy mt-4">
-              Windows installer details and release notes will be published here once confirmed.
-            </p>
-          )}
+            <FinalReveal />
+          </div>
         </section>
       </main>
 
       <footer className="site-footer">
         <div className="shell footer-inner">
           <p className="footer-note">&copy; {PRODUCT_NAME}</p>
-          <p className="footer-note">Foundation preview — legal, privacy, and support links pending confirmation.</p>
+          <nav className="footer-links" aria-label="Footer navigation">
+            <a href="#faq">FAQ and release information</a>
+            <a href="#download">Download</a>
+          </nav>
         </div>
       </footer>
     </>

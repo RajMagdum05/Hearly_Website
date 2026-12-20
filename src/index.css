@@ -2,39 +2,64 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
- * Hearly shared design tokens.
- * Palette status: PROVISIONAL dark/lime pending owner confirmation
- * (see website-context/ASSETS_AND_FACTS.md).
- */
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('/fonts/instrument/instrument-sans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrument/instrument-serif-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/geist/geist-mono.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Marketing surfaces and in-product surfaces have separate roles. */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Surfaces */
-  --bg: #0b0d0c;
-  --bg-elevated: #121614;
-  --surface: #1c201f;
-  --surface-hover: #232826;
+  --ivory: #f5f4ed;
+  --graphite: #202420;
+  --sage: #dde5d8;
+  --lime: #c5f04a;
+  --olive-black: #111610;
 
-  /* Brand accent (singular, lime) */
-  --accent: #c5f04a;
+  --bg: var(--ivory);
+  --bg-elevated: #fbfaf5;
+  --surface: #eaece3;
+  --surface-hover: #e0e5da;
+  --text: var(--graphite);
+  --text-secondary: #414a3e;
+  --muted: #565e50;
+  --border: #cdd2c6;
+  --border-strong: #9ca797;
+
+  --accent: var(--lime);
   --accent-hover: #d2f56b;
-  --accent-muted: rgba(197, 240, 74, 0.12);
-  --accent-border: rgba(197, 240, 74, 0.34);
-  --accent-ink: #10140a;
+  --accent-muted: #e4edc9;
+  --accent-border: #809548;
+  --accent-ink: var(--olive-black);
+  --focus: #45621e;
 
-  /* Typography colors (WCAG AA >= 4.5:1 against #0B0D0C and #1C201F) */
-  --text: #f2f4f1;
-  --text-secondary: #c6ccc8;
-  --muted: #969f9a;
+  --product-surface: #1c201f;
+  --product-text: #f2f4f1;
+  --product-secondary: #c6ccc8;
+  --product-muted: #a0aba2;
+  --product-border: #414841;
 
-  /* Borders */
-  --border: #2c332f;
-  --border-strong: #3f4843;
-
-  /* Font families (SIL OFL webfont with clean system fallback; no Helvetica/Citadel) */
-  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-editorial: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
 
   /* Type scale */
   --text-display: clamp(2.5rem, 6.2vw, 5.25rem);
@@ -45,8 +70,8 @@
   --text-small: 0.875rem;
 
   /* Spacing & radii */
-  --shell-max: 1200px;
-  --shell-pad: clamp(20px, 5vw, 64px);
+  --shell-max: 1440px;
+  --shell-pad: clamp(20px, 5vw, 76px);
   --section-pad: clamp(64px, 10vw, 128px);
   --nav-height: 72px;
   --radius-panel: 24px;
@@ -98,7 +123,7 @@ a:focus-visible,
 button:focus-visible,
 summary:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 4px;
 }
 
@@ -143,7 +168,7 @@ summary:focus-visible,
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(11, 13, 12, 0.84);
+  background: rgb(245 244 237 / 94%);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
@@ -244,7 +269,7 @@ summary:focus-visible,
   font-size: 0.75rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--muted);
 }
 
 .eyebrow-dot {
@@ -264,8 +289,8 @@ summary:focus-visible,
   padding: 12px 24px;
   border: 1px solid transparent;
   border-radius: var(--radius-control);
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--graphite);
+  color: var(--ivory);
   font-size: 0.95rem;
   font-weight: 600;
   line-height: 1;
@@ -279,7 +304,7 @@ summary:focus-visible,
 }
 
 .button:hover {
-  background: var(--accent-hover);
+  background: #383f35;
 }
 
 .button:active {
@@ -287,7 +312,7 @@ summary:focus-visible,
 }
 
 .button-secondary {
-  background: var(--surface);
+  background: transparent;
   color: var(--text);
   border-color: var(--border);
 }
@@ -348,4 +373,46 @@ summary:focus-visible,
   .nav-link {
     padding-inline: 10px;
   }
+}
+
+
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.footer-links a:hover { color: var(--text); }
+
+.download-section {
+  background: var(--olive-black);
+  color: var(--product-text);
+}
+.download-layout {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: clamp(32px, 6vw, 94px);
+  align-items: center;
+  padding-block: clamp(65px, 8vw, 114px);
+}
+.download-section .section-title {
+  color: inherit;
+  font-size: clamp(2.75rem, 5.1vw, 5rem);
+  max-width: 13ch;
+}
+.download-section .body-copy { color: var(--product-muted); margin-top: 22px; }
+.download-section .button-secondary { color: var(--product-text); border-color: var(--product-border); }
+.download-section .button-secondary:hover { background: var(--product-surface); }
+.download-section :focus-visible { outline-color: var(--lime); }
+.download-section .download-replay { margin-top: 24px; }
+.download-section .download-ready { background: var(--lime); color: var(--olive-black); }
+.download-section .download-ready:hover { background: var(--accent-hover); }
+
+@media (max-width: 767px) {
+  .download-layout { grid-template-columns: 1fr; }
+}
+
+
+@media (max-width: 360px) {
+  .nav { gap: 8px; }
+  .brand { gap: 6px; font-size: .95rem; }
+  .brand-mark { width: 22px; height: 22px; }
+  .nav-links { gap: 2px; }
+  .nav-link { padding-inline: 7px; font-size: .8rem; }
 }

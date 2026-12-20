@@ -1,29 +1,119 @@
+import { useRef, useState } from 'react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PHILOSOPHY_LINE } from '../config/product.js';
+import { contexts } from './contexts.js';
+import ExplodedView from './ExplodedView.jsx';
+import './Story.css';
 
-/*
- * Antigravity-owned Story boundary (branch: website/story).
- * Replace this foundation placeholder with the universal desktop story sections
- * per AGENTS.md and website-context/CREATIVE_BRIEF.md.
- */
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+function ReflectionDiagram() {
+  return (
+    <figure className="story-diagram">
+      <svg viewBox="0 0 280 102" role="img" aria-label="Light reaches a puddle and reflects upward at the same angle">
+        <path d="M18 76H262" stroke="currentColor" opacity=".35" />
+        <path d="M140 14V88" stroke="currentColor" opacity=".3" strokeDasharray="3 5" />
+        <path className="story-ray" d="M44 22L140 76L236 22" pathLength="1" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="140" cy="76" r="4" fill="var(--accent)" />
+        <text x="18" y="97">Water surface</text>
+      </svg>
+    </figure>
+  );
+}
+
+function ContextExplorer() {
+  const [selected, setSelected] = useState(0);
+  const scope = useRef(null);
+  const context = contexts[selected];
+
+  useGSAP(() => {
+    const media = gsap.matchMedia();
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      const timeline = gsap.timeline({
+        scrollTrigger: { trigger: '.story-runtime', start: 'top 90%', once: true },
+        defaults: { ease: 'power2.out' },
+      });
+      timeline.from('.story-context-shift', { y: 8, opacity: 0.6, duration: 0.32 })
+        .from('.story-answer-shift', { y: 6, opacity: 0.55, duration: 0.3 }, '-=0.16');
+      if (context.visual) timeline.fromTo('.story-ray', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.72 }, '-=0.18');
+    });
+    return () => media.revert();
+  }, { scope, dependencies: [selected, context.visual], revertOnUpdate: true });
+
+  return (
+    <div className="story-explorer" ref={scope}>
+      <div className="story-contexts" role="group" aria-label="Choose a desktop context">
+        {contexts.map(({ id, label }, index) => (
+          <button key={id} type="button" aria-pressed={index === selected} aria-controls="story-example" onClick={() => setSelected(index)}>
+            <span>{label}</span><span aria-hidden="true" className="story-context-indicator" />
+          </button>
+        ))}
+      </div>
+      <div className="story-runtime" id="story-example">
+        <div className="story-runtime-bar">
+          <span className="story-sandbox-label">Scripted example</span>
+          <div className="story-persistent"><img width="16" height="16" alt="" src={`${import.meta.env.BASE_URL}brand/hearly-mark-lime.svg`} /> Hearly</div>
+        </div>
+        <div className="story-runtime-content" aria-live="polite" aria-atomic="true">
+          <div className="story-context-shift">
+            <div className="story-document">
+              {context.visual && <img src={`${import.meta.env.BASE_URL}scenes/outside.webp`} width="1100" height="211" loading="lazy" decoding="async" alt="" />}
+              <p className="story-meta">{context.source}</p>
+              <h3>{context.title}</h3>
+              <p>{context.excerpt}</p>
+            </div>
+            <p className="story-question"><span className="story-meta">Question</span> {context.question}</p>
+          </div>
+          <div className="story-answer-shift">
+            <div className="story-answer">
+              <p className="story-meta">{context.format} <span>· {context.visual ? 'In development' : 'Simulated'}</span></p>
+              <p>{context.answer}</p>
+              {context.visual && <ReflectionDiagram />}
+              <p className="story-caption">{context.caption}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const questions = [
+  ['What is Hearly?', 'Hearly is a desktop AI companion designed to help you ask about what you’re looking at and get an explanation you can follow.'],
+  ['Does the website listen or see my screen?', 'No. The website uses scripted questions, sample desktops and authored responses. The demos make no microphone or screen capture requests and make no AI calls.'],
+  ['Can I download Hearly today?', 'A public Windows installer link hasn’t been confirmed. Check the download section for the current release status.'],
+  ['Is there a price or subscription?', 'Public pricing hasn’t been announced.'],
+  ['Where can I find support and legal information?', 'Official support, privacy and terms links will be published when confirmed. The website demo and the desktop app have separate data practices.'],
+];
+
 export default function Story() {
   return (
-    <section
-      className="shell section section-quiet"
-      id="story"
-      data-boundary="story"
-      aria-labelledby="story-heading"
-    >
-      <div className="max-w-2xl">
-        <span className="eyebrow">
-          <span className="eyebrow-dot" aria-hidden="true" />
-          Foundation story slot
-        </span>
-        <h2 className="section-title mt-4" id="story-heading">
-          {PHILOSOPHY_LINE}
-        </h2>
-        <p className="lead mt-5">
-          Bring AI closer to what you are exploring. Ask naturally and get clarity in the form that makes sense.
-        </p>
+    <section id="story" data-boundary="story" aria-labelledby="story-heading" className="hearly-story">
+      <div className="story-context-section">
+        <div className="shell section">
+          <div className="story-intro">
+            <h2 className="section-title" id="story-heading">{PHILOSOPHY_LINE}</h2>
+            <p className="lead">From the thing you’re looking at to an explanation you can use.</p>
+          </div>
+          <ContextExplorer />
+          <div className="story-context-caption">
+            <p className="story-note">Scripted responses. Visual overlays and on-screen highlighting are in development.</p>
+            <p className="story-note">Hold <kbd>Alt</kbd> + <kbd>X</kbd> to ask by voice in the Windows app. Release to send.</p>
+          </div>
+        </div>
+      </div>
+
+      <ExplodedView />
+
+      <div className="shell section story-faq" id="faq">
+        <div>
+          <h2 className="section-title">Good to know.</h2>
+        </div>
+        <div>{questions.map(([question, answer]) => (
+          <details key={question}><summary>{question}<span aria-hidden="true" /></summary><p>{answer}</p></details>
+        ))}</div>
       </div>
     </section>
   );
