@@ -123,7 +123,7 @@ test('fits all contexts, offers touch targets and discloses the simulation', asy
     });
     expect(clipped).toBe(false);
   }
-  const small = await hero(page).locator('button').evaluateAll(elements => elements.filter(el => el.getBoundingClientRect().height < 44).map(el => el.textContent));
+  const small = await hero(page).locator('button:visible').evaluateAll(elements => elements.filter(el => el.getBoundingClientRect().height < 44 && el.tabIndex >= 0).map(el => el.textContent));
   expect(small).toEqual([]);
   await expect(hero(page)).toContainText('No microphone, screen capture or live AI');
   await expect(hero(page)).toContainText('Context highlighting is in development');

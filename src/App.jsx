@@ -1,5 +1,6 @@
 import Hero from './hero/Hero.jsx';
 import Story from './sections/Story.jsx';
+import FinalReveal from './sections/FinalReveal.jsx';
 import { FINAL_LINE, PRODUCT_NAME, downloadUrl } from './config/product.js';
 
 export default function App() {
@@ -42,6 +43,7 @@ export default function App() {
         <Story />
 
         <section className="shell section section-quiet download-section" id="download" aria-labelledby="download-heading">
+          <FinalReveal />
           <span className="eyebrow">
             <span className="eyebrow-dot" aria-hidden="true" />
             Desktop companion

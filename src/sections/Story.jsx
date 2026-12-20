@@ -4,6 +4,7 @@ import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PHILOSOPHY_LINE } from '../config/product.js';
 import { contexts } from './contexts.js';
+import ExplodedView from './ExplodedView.jsx';
 import './Story.css';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -103,6 +104,8 @@ export default function Story() {
         <ContextExplorer />
         <p className="story-note">These examples illustrate response formats. The illustrated overlay and on-screen highlighting are in development.</p>
       </div>
+
+      <ExplodedView />
 
       <div className="story-workflow">
         <div className="shell section story-workflow-grid">

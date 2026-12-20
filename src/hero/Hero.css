@@ -210,3 +210,46 @@
 @media (min-width: 800px) {
   .hh-stage { height: 625px; }
 }
+
+.hh-answer { padding: 0; background: #1c201f; }
+.hh-notepad-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding-inline: 12px 1px;
+  border-bottom: 1px solid var(--border-strong);
+  color: var(--text);
+  font-size: .68rem;
+}
+.hh-notepad-bar > img { flex: none; }
+.hh-notepad-sim {
+  margin-left: auto;
+  padding: 2px 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: .55rem;
+}
+.hh-notepad-bar button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.hh-notepad-bar button:hover { color: var(--accent); }
+.hh-notepad-bar button:focus-visible { outline-offset: -5px; }
+.hh-notepad-context {
+  margin: 11px 15px 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  padding: 4px 7px;
+  width: fit-content;
+  color: var(--text-secondary);
+  font-size: .62rem;
+}
+.hh-notepad-content { padding: 12px 15px 16px; }
+.hh-answer-motion[aria-hidden='true'] { pointer-events: none; }

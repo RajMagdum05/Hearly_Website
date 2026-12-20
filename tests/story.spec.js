@@ -59,3 +59,36 @@ test('serves brand assets and fonts locally and resolves all fragment links', as
   expect(fonts).toContain('Geist');
   expect(fonts).toContain('Geist Mono');
 });
+
+test('separates and recombines explanation layers with a readable fallback', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const diagram = page.locator('#story-layer-view');
+  await expect(diagram).toHaveAttribute('data-renderer', 'css');
+  await expect(diagram).toHaveAttribute('data-expanded', 'false');
+  const expand = page.getByRole('button', { name: 'Separate the layers' });
+  await expand.focus();
+  await page.keyboard.press('Enter');
+  await expect(diagram).toHaveAttribute('data-expanded', 'true');
+  await page.getByRole('button', { name: 'Visual communication', exact: true }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'overlays are in development' })).toBeVisible();
+  await page.getByRole('button', { name: 'Bring layers together' }).click();
+  await expect(diagram).toHaveAttribute('data-expanded', 'false');
+  await expect(diagram.locator('canvas')).toHaveCount(0);
+});
+
+test('keeps the scripted scene usable when WebGL is unavailable', async ({ page }) => {
+  await page.addInitScript(() => {
+    const create = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...options) {
+      return type === 'webgl2' ? null : create.call(this, type, ...options);
+    };
+  });
+  await page.goto('/');
+  const diagram = page.locator('#story-layer-view');
+  await diagram.scrollIntoViewIfNeeded();
+  await expect(diagram).toHaveAttribute('data-renderer', 'css');
+  await expect(page.getByTestId('hero-world').locator('canvas')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Try the demo' }).click();
+  await expect(page.getByRole('heading', { name: 'It’s a chance, not a duration.' })).toBeVisible({ timeout: 8000 });
+});

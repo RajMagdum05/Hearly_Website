@@ -14,7 +14,7 @@ function Landscape({ kind }) {
   );
 }
 
-export default function DesktopScene({ scenario, state }) {
+export default function DesktopScene({ scenario, state, onDismiss }) {
   const hasQuestion = ['listening', 'processing', 'responding', 'completed'].includes(state);
   const hasAnswer = ['responding', 'completed'].includes(state);
   const active = !['idle', 'interrupted'].includes(state);
@@ -62,6 +62,16 @@ export default function DesktopScene({ scenario, state }) {
           <div className="hh-transcript" aria-hidden={!hasQuestion}><span>Scripted question</span><p>“{scenario.question}”</p></div>
           <div className="hh-answer-motion" aria-hidden={!hasAnswer}>
             <div className="hh-answer">
+              <div className="hh-notepad-bar">
+                <img src={`${import.meta.env.BASE_URL}brand/hearly-mark-lime.svg`} width="16" height="16" alt="" />
+                <span>Hearly notepad</span>
+                <span className="hh-notepad-sim">Simulated</span>
+                <button type="button" aria-label="Dismiss response" tabIndex={hasAnswer ? 0 : -1} onClick={onDismiss}>
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m3 3 8 8m0-8-8 8" /></svg>
+                </button>
+              </div>
+              <div className="hh-notepad-context">{scenario.focus}</div>
+              <div className="hh-notepad-content">
               <div className="hh-answer-eyebrow"><span className="hh-answer-dot" />{scenario.format}</div>
               <h3>{scenario.answerTitle}</h3>
               {scenario.steps && <ol>{scenario.steps.map(step => <li key={step}>{step}</li>)}</ol>}
@@ -69,6 +79,7 @@ export default function DesktopScene({ scenario, state }) {
               {scenario.answer && <p>{scenario.answer}</p>}
               <p className="hh-takeaway">{scenario.takeaway}</p>
               <div className="hh-answer-footnote">Illustrative response · No live AI</div>
+              </div>
             </div>
           </div>
         </div>

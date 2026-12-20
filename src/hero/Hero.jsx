@@ -31,7 +31,7 @@ export default function Hero() {
     if (event.altKey && !event.ctrlKey && !event.metaKey && (event.key.toLowerCase() === 'x' || event.code === 'KeyX')) {
       event.preventDefault();
       if (!event.repeat) play();
-    } else if (event.key === 'Escape' && running) {
+    } else if (event.key === 'Escape' && (running || state === 'completed')) {
       event.preventDefault();
       stop();
     }
@@ -69,7 +69,7 @@ export default function Hero() {
         <p className="hh-narration" role="status" aria-live="polite" aria-atomic="true">{stateCopy[state]}</p>
       </div>
       <div className="hh-stage" data-testid="hero-stage" onPointerMove={event => controller.current.move?.(event)} onPointerLeave={() => controller.current.leave?.()} onPointerCancel={() => controller.current.leave?.()}>
-        <DesktopScene scenario={scenarios[selected]} state={state} />
+        <DesktopScene scenario={scenarios[selected]} state={state} onDismiss={stop} />
       </div>
       <p className="hh-disclosure">Simulated desktop and responses. No microphone, screen capture or live AI. The capsule follows the Windows app design. Context highlighting is in development.</p>
     </section>
