@@ -14,6 +14,5 @@ export const FINAL_LINE = 'Understanding is one shortcut away.';
 // Owner-confirmed installer URL only. Leave empty until approved.
 export const downloadUrl = '';
 
-// Status flags kept explicit for both parallel branches.
-export const PALETTE_STATUS = 'provisional-dark-lime';
-export const SHORTCUT_LABEL = 'Alt+X'; // Verify live product shortcut semantics before release.
+// The Windows app uses hold-to-ask. The website plays a scripted version.
+export const SHORTCUT_LABEL = 'Alt+X';

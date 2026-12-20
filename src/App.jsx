@@ -37,13 +37,11 @@ export default function App() {
       </header>
 
       <main id="main-content">
-        {/* Codex-owned boundary (website/hero) */}
         <Hero />
 
-        {/* Antigravity-owned boundary (website/story) */}
         <Story />
 
-        <section className="shell section section-quiet" id="download" aria-labelledby="download-heading">
+        <section className="shell section section-quiet download-section" id="download" aria-labelledby="download-heading">
           <span className="eyebrow">
             <span className="eyebrow-dot" aria-hidden="true" />
             Desktop companion
@@ -59,16 +57,20 @@ export default function App() {
             </div>
           ) : (
             <p className="body-copy mt-4">
-              Windows installer details and release notes will be published here once confirmed.
+              The Windows download link will appear here once the public installer is confirmed.
             </p>
           )}
+          <a className="button button-secondary mt-6" href="#product">Explore the demo</a>
         </section>
       </main>
 
       <footer className="site-footer">
         <div className="shell footer-inner">
           <p className="footer-note">&copy; {PRODUCT_NAME}</p>
-          <p className="footer-note">Foundation preview — legal, privacy, and support links pending confirmation.</p>
+          <nav className="footer-links" aria-label="Footer navigation">
+            <a href="#faq">FAQ and release information</a>
+            <a href="#download">Download</a>
+          </nav>
         </div>
       </footer>
     </>

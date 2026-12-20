@@ -18,8 +18,7 @@
 
 /*
  * Hearly shared design tokens.
- * Palette status: PROVISIONAL dark/lime pending owner confirmation
- * (see website-context/ASSETS_AND_FACTS.md).
+ * Graphite and lime follow the verified Windows UI tokens.
  */
 :root {
   color-scheme: dark;
@@ -363,3 +362,10 @@ summary:focus-visible,
     padding-inline: 10px;
   }
 }
+
+
+.download-section .section-title { max-width: 20ch; }
+.download-section .body-copy { margin-top: 18px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.footer-links a:hover { color: var(--text); }
