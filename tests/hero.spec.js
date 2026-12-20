@@ -40,6 +40,9 @@ test('plays the cinematic lifecycle without device permissions or API requests',
   expect(await page.evaluate(() => window.__heroPermissionCalls)).toEqual([]);
   expect(forbidden).toEqual([]);
   expect(errors).toEqual([]);
+  await page.getByRole('button', { name: 'Dismiss response' }).click();
+  await expect(hero(page)).toHaveAttribute('data-state', 'interrupted');
+  await expect(play(page)).toBeFocused();
 });
 
 test('supports scoped keyboard activation, interruption and replay', async ({ page }) => {
