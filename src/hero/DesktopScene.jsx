@@ -1,3 +1,5 @@
+import HardwareLayer from './HardwareLayer.jsx';
+
 function Landscape({ kind }) {
   return (
     <svg className="hh-landscape" viewBox="0 0 640 220" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
@@ -18,6 +20,8 @@ export default function DesktopScene({ scenario, state }) {
   const active = !['idle', 'interrupted'].includes(state);
   return (
     <div className="hh-world" data-testid="hero-world">
+      <HardwareLayer />
+      <div className="hh-camera-rig">
       <div className="hh-desktop-backdrop" aria-hidden="true"><span>Personal space</span><span>Saturday</span></div>
       <article className="hh-window">
         <div className="hh-window-bar"><span className="hh-window-dots" aria-hidden="true"><i /><i /><i /></span><span>{scenario.app}</span><span className="hh-window-menu" aria-hidden="true">···</span></div>
@@ -71,6 +75,7 @@ export default function DesktopScene({ scenario, state }) {
       </div>
       <div className="hh-keyboard-layer" aria-hidden="true">
         <div className="hh-keyboard-base"><span className="hh-keycap">Alt</span><span className="hh-key-plus">+</span><span className="hh-keycap">X</span><span className="hh-shortcut-caption">Hold to ask</span></div>
+      </div>
       </div>
     </div>
   );

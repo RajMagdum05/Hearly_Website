@@ -181,3 +181,32 @@
 @media (max-width: 639px) {
   .hh-capsule-layer { top: 9px; transform: translateX(-50%); }
 }
+
+.hh-camera-rig {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: 16% 85%;
+}
+.hh-hardware-slot, .hh-hardware {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hh-hardware-slot { transform: translateZ(8px); }
+.hh-world[data-renderer='webgl'] .hh-keyboard-layer { opacity: 0; pointer-events: none; }
+.hh-world[data-renderer='webgl'] .hh-desktop-backdrop { transform: translateZ(-44px); }
+.hh-stage { clip-path: inset(-12px -12px -12px -12px round 12px); }
+.hh-controls { margin: 0 0 20px; }
+.hh-companion-layer { min-height: 0; }
+
+@media (max-width: 639px) {
+  .hh-camera-rig { display: flex; flex-direction: column; height: auto; }
+  .hh-stage { clip-path: none; }
+  .hh-desktop-backdrop > span:first-child { visibility: hidden; }
+}
+.hh-world[data-renderer='webgl'] .hh-window { transform: translateZ(17px); }
+@media (min-width: 800px) {
+  .hh-stage { height: 625px; }
+}

@@ -57,9 +57,6 @@ export default function Hero() {
       <div className="hh-scenarios" role="group" aria-label="Choose an everyday context">
         {scenarios.map((scenario, index) => <button key={scenario.id} type="button" aria-pressed={selected === index} onClick={() => choose(index)}>{scenario.label}</button>)}
       </div>
-      <div className="hh-stage" data-testid="hero-stage" onPointerMove={event => controller.current.move?.(event)} onPointerLeave={() => controller.current.leave?.()} onPointerCancel={() => controller.current.leave?.()}>
-        <DesktopScene scenario={scenarios[selected]} state={state} />
-      </div>
       <div className="hh-controls">
         <div className="hh-playback">
           <button type="button" className="button hh-play" ref={playButton} onClick={play} aria-keyshortcuts="Alt+X" aria-describedby="hh-demo-help">
@@ -70,6 +67,9 @@ export default function Hero() {
           <span className="hh-key-hint" id="hh-demo-help">{reduced ? 'Reduced motion · advance at your pace' : `or ${SHORTCUT_LABEL} while this demo is focused`}</span>
         </div>
         <p className="hh-narration" role="status" aria-live="polite" aria-atomic="true">{stateCopy[state]}</p>
+      </div>
+      <div className="hh-stage" data-testid="hero-stage" onPointerMove={event => controller.current.move?.(event)} onPointerLeave={() => controller.current.leave?.()} onPointerCancel={() => controller.current.leave?.()}>
+        <DesktopScene scenario={scenarios[selected]} state={state} />
       </div>
       <p className="hh-disclosure">Simulated desktop and responses. No microphone, screen capture or live AI. The capsule follows the Windows app design. Context highlighting is in development.</p>
     </section>
