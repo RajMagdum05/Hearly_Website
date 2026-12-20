@@ -1,0 +1,9 @@
+# Development workflow
+1. Clone Hearly_Website, fetch, switch website/foundation, pull fast-forward. npm ci.
+2. Install GSAP skills: npx skills add https://github.com/greensock/gsap-skills --agent antigravity ; repeat with --agent codex. Existing design-taste-frontend and emil-design-eng are in .agents/skills. Verify installer supports selected agents. Use Antigravity browser or Playwright; optional Chrome DevTools MCP.
+3. Antigravity alone: read all context, verify cleanup, run build/lint, finalize shared shell and design tokens, audit dependency lockfile, install @playwright/test and chromium, confirm asset clearance, update HANDOFF, commit/push foundation. No deploy.
+4. From original folder after foundation approved: git fetch origin; git worktree add -b website/hero ../hearly-hero origin/website/foundation; git worktree add -b website/story ../hearly-story origin/website/foundation. Run npm ci in each.
+5. Codex prompt: Read AGENTS.md, HANDOFF and context. Own src/hero only and hero-specific assets/tests. Implement creative brief Alt+X, actual toggle, cursor depth, scripted lifecycle, accessibility and browser tests. Commit/push website/hero only.
+6. Antigravity prompt: Read same context. Own src/sections only and story-specific assets/tests. Implement creative brief story, universal positioning, approved demos, FAQ and verified claims. Browser review and tests. Commit/push website/story only.
+7. One integration agent in foundation: fetch and inspect both branches, merge deliberately, run build/lint/browser tests, remove unused references, verify download/metadata/hosting, report blockers. No main merge/deploy without owner approval.
+Shared App, CSS, dependencies, config, brand assets and deployment files are frozen during parallel work unless coordinated. No concurrent edits to shared files. Separate worktrees reduce but do not eliminate merge conflicts.
