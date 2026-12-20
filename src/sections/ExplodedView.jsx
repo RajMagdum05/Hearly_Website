@@ -23,9 +23,8 @@ export default function ExplodedView() {
     <section className="story-exploded section" aria-labelledby="layers-title">
       <div className="shell story-exploded-layout">
         <div className="story-exploded-copy">
-          <span className="eyebrow"><span className="eyebrow-dot" aria-hidden="true" /> Conceptual view</span>
           <h2 className="section-title" id="layers-title">Inside an explanation.</h2>
-          <p className="body-copy">Follow a question from what you’re looking at to an answer you can use.</p>
+          <p className="body-copy">See what goes into an answer.</p>
           <button className="button button-secondary" type="button" aria-pressed={expanded} aria-controls="story-layer-view" onClick={() => setExpanded(value => !value)}>
             {expanded ? 'Bring layers together' : 'Separate the layers'}
           </button>
@@ -54,7 +53,7 @@ export default function ExplodedView() {
               </Suspense>
             </SpatialBoundary>
           )}
-          <span className="story-layer-caption">{expanded ? 'Separated view' : 'Assembled view'}</span>
+          <span className="story-layer-caption">{expanded ? 'Concept model · Separated' : 'Concept model · Assembled'}</span>
         </div>
       </div>
     </section>

@@ -30,14 +30,14 @@ function Plates({ expanded, selected }) {
 
   return (
     <>
-      <ambientLight intensity={1.4} />
-      <directionalLight position={[-4, 7, 5]} intensity={2.6} color="#ebf5e9" />
-      <directionalLight position={[2, -3, 2]} intensity={0.5} color="#a6b8aa" />
+      <hemisphereLight args={['#fff2db', '#918776', 1.6]} />
+      <directionalLight position={[-4, 7, 5]} intensity={2.4} color="#fff2dc" />
+      <directionalLight position={[2, -3, 2]} intensity={0.54} color="#c6d0c1" />
       <group rotation={[0, -0.20, 0]}>
         {layers.map((layer, index) => (
           <group key={layer.name} ref={element => { plates.current[index] = element; }} position={[0, (2 - index) * 0.16, 0]}>
             <mesh geometry={slab}>
-              <meshStandardMaterial color={index === selected ? '#52614b' : '#2c3830'} roughness={0.68} metalness={0.18} />
+              <meshStandardMaterial color={index === selected ? '#748069' : '#3a4338'} roughness={0.82} metalness={0.09} />
             </mesh>
             <line>
               <bufferGeometry onUpdate={geometry => geometry.setFromPoints(traces[index])} />

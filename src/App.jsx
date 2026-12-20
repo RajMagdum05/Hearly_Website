@@ -15,7 +15,7 @@ export default function App() {
           <a className="brand" href="#product" aria-label={`${PRODUCT_NAME} home`}>
             <img
               className="brand-mark"
-              src={`${import.meta.env.BASE_URL}brand/hearly-mark-lime.svg`}
+              src={`${import.meta.env.BASE_URL}brand/hearly-mark-black.svg`}
               alt=""
               width="28"
               height="28"
@@ -42,27 +42,19 @@ export default function App() {
 
         <Story />
 
-        <section className="shell section section-quiet download-section" id="download" aria-labelledby="download-heading">
-          <FinalReveal />
-          <span className="eyebrow">
-            <span className="eyebrow-dot" aria-hidden="true" />
-            Desktop companion
-          </span>
-          <h2 className="section-title mt-4" id="download-heading">
-            {FINAL_LINE}
-          </h2>
-          {downloadUrl ? (
-            <div className="mt-7">
-              <a className="button" href={downloadUrl}>
-                Download for Windows
-              </a>
+        <section className="download-section" id="download" aria-labelledby="download-heading">
+          <div className="shell download-layout">
+            <div>
+              <h2 className="section-title" id="download-heading">{FINAL_LINE}</h2>
+              {downloadUrl ? (
+                <a className="button download-ready mt-6" href={downloadUrl}>Download for Windows</a>
+              ) : (
+                <p className="body-copy">The Windows download link will appear here once the public installer is confirmed.</p>
+              )}
+              <a className="button button-secondary download-replay" href="#product">Explore the demo</a>
             </div>
-          ) : (
-            <p className="body-copy mt-4">
-              The Windows download link will appear here once the public installer is confirmed.
-            </p>
-          )}
-          <a className="button button-secondary mt-6" href="#product">Explore the demo</a>
+            <FinalReveal />
+          </div>
         </section>
       </main>
 

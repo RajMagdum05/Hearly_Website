@@ -28,6 +28,6 @@ The Playwright suite tests the production output at desktop, tablet, and mobile 
 - [Development workflow](website-context/DEVELOPMENT.md)
 - [Creative brief](website-context/CREATIVE_BRIEF.md)
 
-`src/hero/` contains the Alt+X tour, `src/sections/` contains the context explorer and story, and `src/config/product.js` contains public product copy and the installer configuration. Current SVG marks are in `public/brand/`. Local Geist font files and their licenses are in `public/fonts/geist/`.
+`src/hero/` contains the Alt+X tour, `src/sections/` contains the context explorer and story, and `src/config/product.js` contains public product copy and the installer configuration. Current SVG marks are in `public/brand/`. Local Instrument Sans, Instrument Serif, and Geist Mono files and licenses are in `public/fonts/`. Authored demo photography is distributed as WebP in `public/scenes/`.
 
 Publishing requires the owner’s approval and confirmed installer, compatibility, privacy, support, and legal details.

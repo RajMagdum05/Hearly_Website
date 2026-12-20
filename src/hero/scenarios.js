@@ -31,11 +31,9 @@ export const scenarios = [
 ];
 
 export const stateCopy = {
-  idle: 'A familiar moment. A question worth asking.',
   activating: 'Hold Alt+X to ask.',
-  listening: 'Hold while speaking. This question is scripted.',
+  listening: 'Listening in the scripted demo.',
   processing: 'Release to send. The demo highlights the relevant detail.',
-  responding: 'An answer in the form the question needs.',
-  completed: 'A little more clarity. Back to your day.',
+  responding: 'The Hearly notepad is opening.',
   interrupted: 'Demo stopped. Start again whenever you like.',
 };

@@ -56,8 +56,14 @@ test('serves brand assets and fonts locally and resolves all fragment links', as
     await document.fonts.ready;
     return [...document.fonts].filter(font => font.status === 'loaded').map(font => font.family);
   });
-  expect(fonts).toContain('Geist');
+  expect(fonts).toContain('Instrument Sans');
+  expect(fonts).toContain('Instrument Serif');
   expect(fonts).toContain('Geist Mono');
+  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(245, 244, 237)');
+  for (const label of ['A day outside', 'Something for dinner', 'A weekend away']) {
+    await page.getByRole('button', { name: label }).click();
+    await expect.poll(() => page.locator('.hh-scene-photo').evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+  }
 });
 
 test('separates and recombines explanation layers with a readable fallback', async ({ page }) => {

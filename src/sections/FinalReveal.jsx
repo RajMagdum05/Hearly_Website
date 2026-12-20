@@ -24,7 +24,7 @@ export default function FinalReveal() {
   const mark = `${import.meta.env.BASE_URL}brand/hearly-mark-lime.svg`;
   return (
     <div ref={scope} className="final-reveal" aria-hidden="true">
-      <img className="final-mark" src={mark} width="78" height="78" alt="" />
+      <img className="final-mark" src={mark} width="122" height="122" alt="" />
       <span className="final-capsule"><img src={mark} width="16" height="16" alt="" /> Hearly <span>Ready</span></span>
       <div className="final-keys"><kbd>Alt</kbd><span>+</span><kbd>X</kbd></div>
     </div>

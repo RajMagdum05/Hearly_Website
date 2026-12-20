@@ -9,14 +9,19 @@ The integrated experience starts at `website/foundation` and is submitted throug
 - `src/sections/` contains the persistent capsule, six context changes, the conceptual layer explorer, the workflow, FAQ, and final logo and shortcut reveal. The diagrams, sample contexts, and answers are authored website demonstrations.
 - The capsule and notepad were checked against the Windows and shared UI source in Hearly HQ. The Windows app distinguishes tap for text from hold and release for voice. The public site demonstrates the latter with a scripted sequence. The site requests no microphone or screen permissions and makes no AI service calls.
 
+## Approved editorial direction
+
+The site uses an ivory and graphite editorial shell, a sage desktop and story chapter, a warm studio treatment for the layer model, and an olive-black closing scene. The Windows capsule and notepad retain their own product colors. Instrument Sans and Instrument Serif fonts and the scenario WebPs are served locally. The visual refresh preserves the scripted states, WebGL safeguards, and non-WebGL controls.
+
 ## Validation
 
 Run with the lockfile and the project's Playwright config. Cloud testing used system Chromium via `HEARLY_CHROMIUM_PATH=/usr/bin/chromium`.
 
 - Production build and ESLint pass. Playwright covers desktop 1440×900, tablet 768×1024, and mobile 390×844.
 - The browser suite covers animation states, cancellation, replay, pointer reset, reduced motion, touch layouts, context changes, keyboard FAQ, layer controls, fallback operation, asset loading, internal links, and metadata.
-- A separate desktop Chromium pass with software WebGL verified both scenes, the camera move, the response lifecycle, layer recombination, and recovery from WebGL context loss. Tablet and mobile checks used the CSS fallback. No visual review on physical mobile hardware was performed.
-- The main JS bundle is about 114 kB gzipped. The shared WebGL chunk is about 246 kB gzipped and is fetched only when a supported scene approaches the viewport. The chunk exceeds Vite’s uncompressed size threshold. The browser checks made no external asset requests. Local load timings measure this Cloud machine, rather than production network performance.
+- A separate desktop Chromium pass with software WebGL verified both scenes, the camera move, the response lifecycle, layer recombination, and recovery from WebGL context loss. Tablet and mobile checks used the CSS fallback. The 320px reduced-motion layout was also checked in Chromium. Physical mobile hardware remains untested.
+- The main JS bundle is about 113 kB gzipped. The shared WebGL chunk is about 246 kB gzipped and is fetched only when a supported scene approaches the viewport. The chunk exceeds Vite’s uncompressed size threshold. The browser checks made no external asset requests. Local load timings measure this Cloud machine. The three scenario images total about 132 KiB and load as selected.
+- Automated axe checks reported no violations in the desktop and mobile demo states. Gradient contrast required manual checks. Sampled label and text pairs ranged from 4.89:1 to 14.27:1.
 - The production dependency audit reported zero known vulnerabilities at the time it ran. Browser compatibility data generated an age advisory during the build.
 
 ## Release checks still open

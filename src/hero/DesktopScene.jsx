@@ -1,19 +1,5 @@
 import HardwareLayer from './HardwareLayer.jsx';
 
-function Landscape({ kind }) {
-  return (
-    <svg className="hh-landscape" viewBox="0 0 640 220" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-      <rect width="640" height="220" fill="#242e29" />
-      <circle cx="470" cy="58" r="27" fill="#b9c6a4" />
-      <path d="M0 160 Q110 14 250 118 T640 102 V220 H0Z" fill="#475447" />
-      <path d="M0 183 Q128 87 318 160 T640 137 V220 H0Z" fill="#6e7b61" />
-      <path d="M0 207 Q145 165 304 190 T640 162 V220 H0Z" fill="#8e9878" />
-      {kind === 'away' ? <path d="M0 205 Q270 130 640 191 M0 214 Q270 139 640 200" fill="none" stroke="#d5dac9" strokeWidth="2" /> : <path d="M222 220 Q366 165 291 158 Q222 151 342 115" fill="none" stroke="#c9d0bb" strokeWidth="12" />}
-      {kind === 'dinner' && <g fill="none" stroke="#d9dfc9" strokeWidth="3"><ellipse cx="320" cy="148" rx="70" ry="24" /><path d="M250 148 Q260 205 320 205 Q380 205 390 148 M300 105 Q288 88 304 72 M326 105 Q314 88 330 72" /></g>}
-    </svg>
-  );
-}
-
 export default function DesktopScene({ scenario, state, onDismiss }) {
   const hasQuestion = ['listening', 'processing', 'responding', 'completed'].includes(state);
   const hasAnswer = ['responding', 'completed'].includes(state);
@@ -22,23 +8,21 @@ export default function DesktopScene({ scenario, state, onDismiss }) {
     <div className="hh-world" data-testid="hero-world">
       <HardwareLayer />
       <div className="hh-camera-rig">
-      <div className="hh-desktop-backdrop" aria-hidden="true"><span>Personal space</span><span>Saturday</span></div>
+      <div className="hh-desktop-backdrop" aria-hidden="true" />
       <article className="hh-window">
         <div className="hh-window-bar"><span className="hh-window-dots" aria-hidden="true"><i /><i /><i /></span><span>{scenario.app}</span><span className="hh-window-menu" aria-hidden="true">···</span></div>
         <div className="hh-document">
-          <div className="hh-document-label">{scenario.kind}<span>Sample content</span></div>
+          <div className="hh-document-label">{scenario.kind}</div>
           <h2>{scenario.title}</h2>
           <p className="hh-note">{scenario.note}</p>
-          <Landscape kind={scenario.id} />
+          <img className="hh-scene-photo" src={`${import.meta.env.BASE_URL}scenes/${scenario.id}.webp`} width="1100" height="211" alt="" decoding="async" />
           <div className="hh-context-target">
             <div className="hh-context-ring" aria-hidden="true" />
             <span className="hh-context-value">{scenario.focus}</span>
             <span className="hh-note">{scenario.detail}</span>
           </div>
-          <div className="hh-document-footer"><span>Made for a slower day.</span><span aria-hidden="true">—</span></div>
         </div>
       </article>
-      <div className="hh-desktop-caption" aria-hidden="true">Your world. A little more understood.</div>
       <div className="hh-capsule-layer">
         <div className="hh-activation-glow" aria-hidden="true" />
         <div className="hh-toggle" data-listening={state === 'listening'} aria-hidden={!active}>
@@ -58,7 +42,7 @@ export default function DesktopScene({ scenario, state, onDismiss }) {
       </div>
       <div className="hh-companion-layer">
         <div className="hh-companion-anchor">
-          {!active && <div className="hh-idle-note"><span className="hh-idle-line" /><p>A question comes to mind.</p><span>Bring Hearly into the moment.<br />Try the demo below.</span></div>}
+          {!active && <div className="hh-idle-note"><span>Ask Hearly</span><p>“{scenario.question}”</p></div>}
           <div className="hh-transcript" aria-hidden={!hasQuestion}><span>Scripted question</span><p>“{scenario.question}”</p></div>
           <div className="hh-answer-motion" aria-hidden={!hasAnswer}>
             <div className="hh-answer">
@@ -78,7 +62,6 @@ export default function DesktopScene({ scenario, state, onDismiss }) {
               {scenario.comparison && <div className="hh-comparison">{scenario.comparison.map(([name, time, note]) => <div key={name}><strong>{name}</strong><span>{time}</span><small>{note}</small></div>)}</div>}
               {scenario.answer && <p>{scenario.answer}</p>}
               <p className="hh-takeaway">{scenario.takeaway}</p>
-              <div className="hh-answer-footnote">Illustrative response · No live AI</div>
               </div>
             </div>
           </div>
