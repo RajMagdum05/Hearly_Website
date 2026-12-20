@@ -1,12 +1,14 @@
 {
   "skills": {
     "design-taste-frontend": {
+      "computedHash": "21ae6b307fccfa6b84354704716e6a207a7aef82e334b6a07873a4ccd4c6d72c",
       "computedHash": "",
       "skillPath": "skills/taste-skill/SKILL.md",
       "source": "Leonxlnx/taste-skill",
       "sourceType": "github"
     },
     "emil-design-eng": {
+      "computedHash": "2e5e59a85c38f9be5051dcf785a6de8035e3707afe747b9b5a981e69c2a96573",
       "computedHash": "",
       "skillPath": "skills/emil-design-eng/SKILL.md",
       "source": "emilkowalski/skill",
