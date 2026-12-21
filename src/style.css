@@ -1,0 +1,87 @@
+/* Hallmark v2.0.0 · Hearly site · brand system from the Hearly app (graphite, lime) · custom direction: one object, one continuous shot */
+/* critique: the oval toggle is the only lit object; the explanation drawings are the one rich moment, everything else stays graphite and paper */
+:root{
+  --paper:#e6e9e4; --ink:#161917; --ink-2:#4d544e; --night:#0b0d0c; --snow:#f2f4f1; --snow-2:#a6ada8;
+  --lime:#c5f04a; --on-lime:#10140a; --graphite:#1c201f; --graphite-2:#161c16; --rule:#c3c8c0; --panel:#f1f3ef;
+  --font:'Geist','Segoe UI Variable Display','Segoe UI',system-ui,sans-serif;
+  --bg:var(--paper); --fg:var(--ink); --fg2:var(--ink-2); --btn:var(--ink); --btnfg:var(--snow);
+  --pad:clamp(20px,4.4vw,72px); --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+h1,h2{font-weight:500;letter-spacing:-.035em;line-height:1;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+h1{font-size:clamp(3.4rem,10vw,10.5rem);letter-spacing:-.055em;line-height:.88}
+h2{font-size:clamp(2.3rem,5.2vw,5.25rem)}
+p{color:var(--fg2);text-wrap:pretty}
+[hidden]{display:none!important}
+
+
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.brand{position:fixed;z-index:12;top:22px;left:var(--pad);display:flex;align-items:center;gap:9px;font-weight:600;font-size:18px;letter-spacing:-.02em}
+main{position:relative;z-index:2}
+.scene{height:calc(var(--len)*1vh)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
+.copy{position:absolute;inset-inline:max(var(--pad),calc((100% - 1560px)/2))}
+.js .copy{opacity:var(--o,1)}
+.strip{bottom:clamp(28px,6vh,64px);display:flex;align-items:flex-end;justify-content:space-between;gap:32px 64px}
+.strip h2{max-width:11ch}
+.strip h1{max-width:7ch}
+.side{flex:0 1 25rem;display:grid;gap:22px}
+.get{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:11px;min-height:52px;padding:0 24px 0 20px;border-radius:16px;background:var(--btn);color:var(--btnfg);font-weight:500;font-size:17px;text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+.btn svg{color:var(--lime)}
+.beta{font-size:17px;font-weight:500;padding:4px 12px;border-radius:999px;background:var(--lime);color:var(--on-lime)}
+.left{top:50%;transform:translateY(-50%);max-width:min(33rem,36vw);inset-inline-end:auto;display:grid;gap:24px}
+.left p{max-width:24rem}
+.ask{bottom:clamp(36px,8vh,84px);display:flex;align-items:flex-end;justify-content:space-between;gap:32px 64px}
+.ask blockquote{font-size:clamp(2.1rem,5vw,5rem);line-height:1.02;letter-spacing:-.035em;font-weight:500;max-width:15ch;text-wrap:balance}
+.said{display:grid;gap:6px;flex:none}
+.said h2{font-size:clamp(1.5rem,2.2vw,2.1rem);letter-spacing:-.025em}
+.said p{font-size:16px}
+#heard .w{transition:opacity .18s linear}
+.gal{top:clamp(92px,15vh,150px);bottom:clamp(24px,5vh,56px);display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(18px,3.4vh,40px)}
+.gal .head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 64px}
+.gal h2{max-width:13ch}
+.gal .head p{max-width:24rem}
+.exs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,28px);width:min(100%,calc((100svh - 420px)*3.5));align-content:start}
+.ex{display:grid;gap:12px;align-content:start;min-width:0}
+.ex canvas{display:block;width:100%;height:auto;aspect-ratio:410/232;border-radius:14px;background:#f4efe3}
+.ex figcaption{font-size:15px;line-height:1.45;color:var(--fg2);min-height:4.4em}
+.ex b{font-weight:600;color:var(--lime)}
+.end{bottom:clamp(48px,11vh,120px);display:grid;justify-items:center;gap:32px;text-align:center}
+.end h2{max-width:13ch}
+
+.topup{position:relative;background:var(--paper);color:var(--ink);--fg2:var(--ink-2);min-height:100vh;padding:0 var(--pad) clamp(48px,8vh,96px);display:grid}
+.wrap{width:100%;max-width:1200px;margin-inline:auto;display:grid;grid-template-rows:auto 1fr;gap:64px;padding-top:96px}
+.packs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.8vw,28px);align-items:start}
+.packs li{justify-self:center;width:min(100%,clamp(78px,9.5vw,148px));height:calc(clamp(170px,30vh,290px) + var(--drop)*clamp(24px,5vh,52px));border-radius:999px;background:var(--graphite);color:var(--snow);display:flex;align-items:flex-end;justify-content:center;padding-bottom:clamp(22px,4vh,44px);font-size:clamp(1.25rem,2.7vw,2.6rem);font-weight:500;letter-spacing:-.04em;line-height:1}
+.packs li:hover span{color:var(--lime)}
+.packs span{transition:color .2s}
+.toptext{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 64px;align-self:end}
+.toptext h2{max-width:12ch}
+.toptext p{max-width:20rem}
+.dock{position:fixed;z-index:20;top:10px;left:50%;width:62px;height:22px;margin-left:-31px;border-radius:11px;background:var(--graphite-2);display:flex;align-items:center;justify-content:center;gap:1.75px;opacity:0}
+.dock.on{opacity:1}
+.dock i{width:2.3px;border-radius:2px;background:var(--lime);height:10.2px}
+.dock i:nth-child(1),.dock i:nth-child(5){height:3.6px;opacity:.6}.dock i:nth-child(3){height:4.7px}
+
+@media (max-width:760px){
+  body{font-size:17px}
+  .strip,.ask,.toptext{flex-direction:column;align-items:flex-start;gap:18px}
+  .side{flex:none;gap:18px}
+  .left{top:auto;transform:none;bottom:40px;max-width:none;inset-inline-end:var(--pad);gap:14px}
+  .strip h2,.left h2{max-width:none}
+  .gal{top:84px;bottom:20px}
+  .gal .head{flex-direction:column;align-items:flex-start}
+  .gal .head p{font-size:15px}
+  .exs{grid-template-columns:minmax(0,1fr);width:100%;gap:10px}
+  .ex{gap:6px}
+  .ex figcaption{font-size:13px;min-height:5.8em}
+  .wrap{padding-top:72px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

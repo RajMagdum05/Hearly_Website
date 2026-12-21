@@ -1,27 +1,110 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="%BASE_URL%brand/hearly-mark-lime.svg" />
-    <meta name="theme-color" content="#0B0D0C" />
-    <title>Hearly — A More Natural Way to Understand with AI</title>
-    <meta name="description" content="Ask naturally. Understand clearly. Explore a more natural way to understand with AI." />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Hearly — A More Natural Way to Understand with AI" />
-    <meta property="og:description" content="Ask naturally. Understand clearly." />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Hearly — A More Natural Way to Understand with AI" />
-    <meta name="twitter:description" content="Ask naturally. Understand clearly." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearly: ask your screen</title>
+<meta name="description" content="Hearly is a Windows app. Press Alt + X, say what you don’t get, and it explains what’s on your screen step by step, drawing right over it.">
+<meta name="theme-color" content="#0b0d0c">
+<meta property="og:title" content="Hearly: ask your screen">
+<meta property="og:description" content="Press Alt + X, say what you don’t get, and Hearly explains it step by step.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="brand"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="currentColor"><rect x="2" y="8.95" width="2.4" height="6.1" rx="1.2" opacity=".5"/><rect x="6.3" y="3.25" width="2.6" height="17.5" rx="1.3"/><rect x="10.8" y="8" width="2.4" height="8" rx="1.2"/><rect x="15.1" y="3.25" width="2.6" height="17.5" rx="1.3"/><rect x="19.6" y="8.95" width="2.4" height="6.1" rx="1.2" opacity=".5"/></g></svg><span>Hearly</span></div>
+  <div class="dock" id="dock" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+  <main>
+    <section class="scene s-hero" data-scene style="--len:140">
+      <div class="pin"><div class="copy strip">
+        <h1>Ask your screen</h1>
+        <div class="side">
+          <p>Press Alt + X, say what you don’t get, and Hearly explains it step by step.</p>
+          <div class="get"><a class="btn" data-download href="#download"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.5 4.4v7H3zM11.6 4.2 21 3v8.4h-9.4zM3 12.6h7.5v7L3 18.5zM11.6 12.6H21V21l-9.4-1.3z"/></svg>Download for Windows</a><span class="beta">Beta</span></div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="scene" data-scene style="--len:170">
+      <div class="pin"><div class="copy strip">
+        <h2>It floats at the top of your screen</h2>
+        <div class="side"><p>One small oval. Out of the way until you want it.</p></div>
+      </div></div>
+    </section>
+
+    <section class="scene" data-scene style="--len:230">
+      <div class="pin"><div class="copy left">
+        <h2>Press Alt + X</h2>
+        <p>From any window. Whatever you were doing stays where it is.</p>
+      </div></div>
+    </section>
+
+    <section class="scene" data-scene style="--len:240">
+      <div class="pin"><div class="copy ask">
+        <blockquote id="heard"><span class="w">“How</span> <span class="w">does</span> <span class="w">blood</span> <span class="w">actually</span> <span class="w">flow</span> <span class="w">through</span> <span class="w">the</span> <span class="w">heart?”</span></blockquote>
+        <div class="said"><h2>It listens</h2><p>Your words appear as you say them.</p></div>
+      </div></div>
+    </section>
+
+    <section class="scene" data-scene style="--len:220">
+      <div class="pin"><div class="copy strip">
+        <h2>It hears your computer and sees your screen</h2>
+        <div class="side"><p>The video that’s playing, the app you’re in. Hearly takes in both, so you never have to explain where you’re stuck.</p></div>
+      </div></div>
+    </section>
+
+    <section class="scene" data-scene style="--len:300">
+      <div class="pin"><div class="copy strip">
+        <h2>It draws right on your screen</h2>
+        <div class="side"><p>It circles the exact spot, points at it, and sketches the idea in a notepad beside it.</p></div>
+      </div></div>
+    </section>
+
+    <section class="scene" data-scene style="--len:380">
+      <div class="pin"><div class="copy left">
+        <h2>Then it explains, step by step</h2>
+        <p>A drawing builds up while Hearly talks you through it, right over what you were doing.</p>
+      </div></div>
+    </section>
+
+    <section class="scene" data-scene style="--len:190">
+      <div class="pin"><div class="copy gal">
+        <div class="head"><h2>Works on whatever’s on your screen</h2><p>An app, a chart at work, an article, a video. These drawings are redrawn from Hearly’s own explanations.</p></div>
+        <div class="exs">
+          <figure class="ex" data-ex="neural"><canvas width="820" height="464" aria-label="Hearly drawing a small neural network, layer by layer"></canvas><figcaption><b>Hearly says</b> <span></span></figcaption></figure>
+          <figure class="ex" data-ex="web"><canvas width="820" height="464" aria-label="Hearly drawing how a web page travels from a server to your laptop"></canvas><figcaption><b>Hearly says</b> <span></span></figcaption></figure>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="scene" data-scene id="download" style="--len:160">
+      <div class="pin"><div class="copy end">
+        <h2>Understanding is one shortcut away</h2>
+        <div class="get"><a class="btn" data-download href="#download"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.5 4.4v7H3zM11.6 4.2 21 3v8.4h-9.4zM3 12.6h7.5v7L3 18.5zM11.6 12.6H21V21l-9.4-1.3z"/></svg>Download for Windows</a><span class="beta">Beta</span></div>
+      </div></div>
+    </section>
+
+    <section class="topup" id="topup">
+      <div class="wrap">
+        <ul class="packs">
+          <li style="--drop:0"><span>₹29</span></li>
+          <li style="--drop:1"><span>₹49</span></li>
+          <li style="--drop:2"><span>₹69</span></li>
+          <li style="--drop:3"><span>₹99</span></li>
+        </ul>
+        <div class="toptext">
+          <h2>Need more questions? Top up</h2>
+          <p>Four packs. Buy one inside Hearly when you run out.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<script type="module" src="/src/main.js"></script>
+</body>
 </html>
