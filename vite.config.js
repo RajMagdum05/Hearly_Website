@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 
-// Served from GitHub Pages at https://rajmagdum05.github.io/Hearly_Website/
+// Cloudflare Pages serves the site at the root; GitHub Pages serves it under /Hearly_Website/.
 export default defineConfig({
-  base: '/Hearly_Website/',
+  base: process.env.CF_PAGES ? '/' : '/Hearly_Website/',
 });

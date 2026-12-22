@@ -705,8 +705,19 @@ const ERRS = {
   'language-not-supported': 'Your language isn’t supported here yet',
 };
 let lastErr = '', retried = false, retryKeep = false;
-function reply(q) {
-  const ans = 'In the app, I’d answer that using what’s on your screen. Download Hearly for Windows to try it for real.';
+const FALLBACK = 'In the app, I’d answer that using what’s on your screen. Download Hearly for Windows to try it for real.';
+const LIMITED = 'That’s all the questions for today on the website. Download Hearly for Windows to keep going.';
+async function getAnswer(q) {
+  if (location.hostname.endsWith('github.io')) return FALLBACK;
+  try {
+    const r = await fetch('api/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q }) });
+    if (r.status === 429) return LIMITED;
+    const d = await r.json(); return d.answer || FALLBACK;
+  } catch (err) { return FALLBACK; }
+}
+async function reply(q) {
+  said.classList.add('her'); saidText.textContent = 'Thinking…'; capTog.classList.add('live');
+  const ans = await getAnswer(q);
   setTimeout(() => {
     if (tryT0 < 0) return;
     said.classList.add('her'); saidText.textContent = '';
