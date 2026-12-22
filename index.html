@@ -17,7 +17,7 @@
   --font:"Geist",system-ui,sans-serif;--display:"Bricolage Grotesque","Geist",sans-serif;--serif:"Instrument Serif",Georgia,serif;--hand:"Kalam","Segoe Print",cursive;--nb-ink:#1f2547;--nb-blue:#3a56d4;--nb-navy:#161a33;--nb-paper:#fbfaf5;--nb-coral:#ff6f61;--nb-dot:rgba(31,37,71,.16);--dot:rgba(22,25,23,.13);--dot-hi:rgba(22,25,23,.34);--pad:clamp(20px,4vw,56px);--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:18px;line-height:1.45;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:2px solid var(--lime-ink);outline-offset:3px}
@@ -274,6 +274,8 @@ body{background:var(--paper)}
 .livecap .tog::before{inset:-18px}
 .livecap .said{max-width:min(640px,90vw);text-align:center;line-height:1.35;padding:9px 18px;border-radius:22px;background:var(--ink);color:var(--snow);font-size:16px;font-weight:500;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);opacity:0;transition:opacity .25s var(--ease)}
 .livecap .said.on{opacity:1}
+.livecap .said.her{background:var(--nb-navy);font-family:var(--hand);font-size:18px;font-weight:400}
+.livecap .said.her .caret{display:none}
 .livecap .said .caret{display:inline-block;width:2px;height:1em;background:var(--lime);vertical-align:-2px;margin-left:3px}
 #heroTog{cursor:pointer}
 .hint .try{color:var(--ink-2)}
@@ -335,7 +337,9 @@ body{background:var(--paper)}
   .tp-price{justify-content:center}.tp-q{text-align:center}.tp .get{justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.hw path{stroke-dashoffset:0}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
 </style>
+<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js" defer></script>
 </head>
 <body>
 <div class="bgfx" aria-hidden="true"></div>
@@ -692,6 +696,26 @@ let tryT0 = -1, tryTimer = null;
 const TRY_LINE = 'What’s on my screen right now?';
 // real listening: the browser's speech recognition for the words, the microphone level for the bars
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const ERRS = {
+  'not-allowed': 'Microphone is blocked here. Allow it in the address bar and try again',
+  'service-not-allowed': 'Speech is blocked in this window. Open the site in Chrome or Edge',
+  'network': 'The speech service didn’t answer. Check your internet and try again',
+  'audio-capture': 'No microphone found',
+  'no-speech': 'Didn’t hear anything. Press Alt + X and try again',
+  'language-not-supported': 'Your language isn’t supported here yet',
+};
+let lastErr = '', retried = false, retryKeep = false;
+function reply(q) {
+  const ans = 'In the app, I’d answer that using what’s on your screen. Download Hearly for Windows to try it for real.';
+  setTimeout(() => {
+    if (tryT0 < 0) return;
+    said.classList.add('her'); saidText.textContent = '';
+    let k = 0; const words = ans.split(' ');
+    (function step() { if (tryT0 < 0) return; saidText.textContent = words.slice(0, ++k).join(' '); if (k < words.length) tryTimer = setTimeout(step, 70); else tryTimer = setTimeout(tryStop, 4200); })();
+    if ('speechSynthesis' in window && !still) { const u = new SpeechSynthesisUtterance(ans); u.rate = 1.02; u.lang = 'en-IN'; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+    capTog.classList.add('live'); setTimeout(() => capTog.classList.remove('live'), 4000);
+  }, 700);
+}
 let rec = null, micStream = null, analyser = null, levelBuf = null, micLevel = 0, heard = '', silenceT = null;
 function scripted() {
   const words = TRY_LINE.split(' '); let k = 0; saidText.textContent = 'Listening…';
@@ -710,16 +734,23 @@ async function tryStart() {
   if (tryT0 >= 0) return tryStop();
   tryT0 = performance.now(); cap.classList.add('on'); capTog.classList.add('live'); saidText.textContent = 'Listening…'; said.classList.add('on'); clearTimeout(tryTimer);
   if (!SR || !navigator.mediaDevices) { scripted(); return; }
-  const ok = await startMic(); if (tryT0 < 0) { stopMic(); return; }
-  if (!ok) { saidText.textContent = 'Allow the microphone to try it'; tryTimer = setTimeout(tryStop, 2600); return; }
+  if (!retryKeep) retried = false; retryKeep = false;
   heard = ''; rec = new SR(); rec.lang = navigator.language || 'en-IN'; rec.interimResults = true; rec.continuous = true;
   rec.onresult = (e) => { let fin = '', mid = ''; for (let i = 0; i < e.results.length; i++) { const r = e.results[i]; if (r.isFinal) fin += r[0].transcript; else mid += r[0].transcript; } heard = (fin + mid).trim(); if (heard) saidText.textContent = heard; clearTimeout(silenceT); silenceT = setTimeout(() => { if (rec) rec.stop(); }, 1800); };
-  rec.onerror = () => { if (!heard) { saidText.textContent = 'Couldn’t hear that. Try again'; } };
-  rec.onend = () => { rec = null; tryTimer = setTimeout(tryStop, heard ? 2400 : 1400); capTog.classList.remove('live'); stopMic(); };
-  try { rec.start(); } catch (err) { scripted(); }
+  rec.onerror = (e) => { lastErr = e.error; console.warn('speech', e.error); };
+  rec.onend = () => {
+    rec = null; capTog.classList.remove('live'); stopMic();
+    if (heard) { reply(heard); return; }
+    if (lastErr === 'no-speech' && !retried) { retried = true; retryKeep = true; tryT0 = -1; tryStart(); return; }
+    saidText.textContent = ERRS[lastErr] || 'Didn’t catch that. Press Alt + X and try again';
+    tryTimer = setTimeout(tryStop, 3200);
+  };
+  lastErr = '';
+  try { rec.start(); } catch (err) { scripted(); return; }
+  startMic();
   silenceT = setTimeout(() => { if (rec && !heard) rec.stop(); }, 7000);
 }
-function tryStop() { clearTimeout(tryTimer); clearTimeout(silenceT); if (rec) { rec.onend = null; rec.abort(); rec = null; } stopMic(); tryT0 = -1; capTog.classList.remove('live'); said.classList.remove('on'); setTimeout(() => { if (tryT0 < 0) cap.classList.remove('on'); }, 500); }
+function tryStop() { if ('speechSynthesis' in window) speechSynthesis.cancel(); said.classList.remove('her'); clearTimeout(tryTimer); clearTimeout(silenceT); if (rec) { rec.onend = null; rec.abort(); rec = null; } stopMic(); tryT0 = -1; capTog.classList.remove('live'); said.classList.remove('on'); setTimeout(() => { if (tryT0 < 0) cap.classList.remove('on'); }, 500); }
 addEventListener('keydown', (e) => { if (e.altKey && (e.key === 'x' || e.key === 'X' || e.code === 'KeyX')) { e.preventDefault(); tryStart(); } else if (e.key === 'Escape' && tryT0 >= 0) tryStop(); });
 document.getElementById('tryBtn').addEventListener('click', tryStart);
 heroTog.addEventListener('click', tryStart);
@@ -1021,7 +1052,8 @@ const mini = document.getElementById('mini'), mc = mini.getContext('2d'), how = 
 const stepsEl = [...document.querySelectorAll('.steps li')], sayEl = [...document.querySelectorAll('[data-say]')];
 const narrow = matchMedia('(max-width: 860px)');
 let stepNow = -1;
-function size() { const d = Math.min(devicePixelRatio || 1, 2); [big, mini].forEach((cv) => { const w = Math.round(cv.clientWidth * d); if (w && cv.width !== w) { cv.width = w; cv.height = Math.round(w * H / W); } }); }
+let sizeDirty = true; addEventListener('resize', () => { sizeDirty = true; });
+function size() { if (!sizeDirty) return; sizeDirty = false; const d = Math.min(devicePixelRatio || 1, 2); [big, mini].forEach((cv) => { const w = Math.round(cv.clientWidth * d); if (w && cv.width !== w) { cv.width = w; cv.height = Math.round(w * H / W); } }); }
 addEventListener('resize', size);
 function keys(c, press, a) { if (a <= 0) return; c.save(); c.globalAlpha = a; c.fillStyle = 'rgba(17,19,18,.25)'; c.fillRect(0, 0, W, H);
   [['Alt', W / 2 - 190], ['X', W / 2 + 40]].forEach(([l, x]) => { const y = 380 + press * 14; rr(c, x, y + 20 - press * 14, 150, 150, 32, '#0a0b0b'); rr(c, x, y, 150, 150, 32, '#1c1d1f'); txt(c, l, l === 'X' ? x + 75 : x + 26, l === 'X' ? y + 98 : y + 124, F(500, l === 'X' ? 60 : 36), press > .5 ? LIME : '#d6d7da', l === 'X' ? 'center' : 'left'); });
@@ -1036,12 +1068,17 @@ function hzMove() { if (!hzDist) return; const r = hz.getBoundingClientRect(), p
 const sortBars = [1, 2, 3, 4].map((i) => document.querySelector('.bar' + i)), FROM = [70, 140, 210, 280], TO = [280, 140, 210, 70];
 function sortMove(t) { const u = still ? 1 : ease(Math.min(ramp(t % 6, 1, 2.4), 1 - ramp(t % 6, 4.6, 5.6))); sortBars.forEach((b, i) => b && b.setAttribute('x', mix(FROM[i], TO[i], u).toFixed(1))); }
 
+const vis = { big: false, mini: false, brain: false, hz: false };
+const visIO = new IntersectionObserver((es) => es.forEach((e) => { vis[e.target.dataset.vis] = e.isIntersecting; }), { rootMargin: '200px 0px' });
+[[big, 'big'], [mini, 'mini'], [brain, 'brain'], [hz, 'hz']].forEach(([el, k]) => { el.dataset.vis = k; visIO.observe(el); });
+addEventListener('load', () => { if (window.Lenis && !still) { window.__lenis = new Lenis({ autoRaf: false, lerp: .1, smoothWheel: true, anchors: { offset: -64 } }); } });
 function frame(ms) {
   requestAnimationFrame(frame);
-  const t = ms / 1000; BOIL = still ? 0 : Math.floor(t * 6); heroLoop(still ? 0 : t); capLoop(t); brainLoop(ms, t); hzMove(); sortMove(t);
+  const t = ms / 1000; BOIL = still ? 0 : Math.floor(t * 6); heroLoop(still ? 0 : t); capLoop(t); if (vis.brain) brainLoop(ms, t); if (vis.hz) { hzMove(); sortMove(t); }
   size();
+  if (window.__lenis) window.__lenis.raf(ms);
   // big screen
-  if (big.width) {
+  if (big.width && (vis.big || window.__big)) {
     let p = still ? .86 : ((ms - t0) % (LEN * S.length)) / LEN; if (!seen && !still) p = 0;
     let n = still ? cur : (cur + Math.floor(p)) % S.length; p = still ? .86 : p % 1;
     if (window.__big) { n = window.__big[0]; p = window.__big[1]; }
@@ -1050,7 +1087,7 @@ function frame(ms) {
     const fade = Math.min(ramp(p, 0, .03), 1 - ramp(p, .985, 1)); if (fade < 1) { bc.setTransform(1, 0, 0, 1, 0, 0); bc.fillStyle = `rgba(232,234,230,${1 - fade})`; bc.fillRect(0, 0, big.width, big.height); }
   }
   // how it works
-  if (mini.width) {
+  if (mini.width && (vis.mini || window.__mini != null)) {
     let sp;
     if (narrow.matches) { sp = (t % 16) / 4; } else { const r = how.getBoundingClientRect(); sp = clamp(-r.top / (r.height - innerHeight)) * 3.999; }
     if (still) sp = 3.8;

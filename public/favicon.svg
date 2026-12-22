@@ -1,6 +1,1 @@
-<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="32" height="32" rx="8" fill="#1A1A1A"/>
-  <rect x="8.5" y="7" width="3" height="18" rx="1.5" fill="#AB1509"/>
-  <rect x="14.5" y="4" width="3" height="24" rx="1.5" fill="#AB1509"/>
-  <rect x="20.5" y="7" width="3" height="18" rx="1.5" fill="#AB1509"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34373b"/><stop offset="1" stop-color="#141517"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#g)"/><g fill="#c5f04a"><rect x="5" y="13" width="3" height="6" rx="1.5" opacity=".6"/><rect x="9.6" y="7" width="3.2" height="18" rx="1.6"/><rect x="14.4" y="11.5" width="3.2" height="9" rx="1.6"/><rect x="19.2" y="7" width="3.2" height="18" rx="1.6"/><rect x="24" y="13" width="3" height="6" rx="1.5" opacity=".6"/></g></svg>
